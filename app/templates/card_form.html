@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>{% if mode == "edit" %}Редагування{% else %}Нова картка{% endif %}</h2>
+
+    {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+
+    <form method="post" class="form"
+      action="{% if mode == 'edit' %}/cards/{{ card.id }}/edit{% else %}/cards/new{% endif %}">
+      <label>Question</label>
+      <input name="question" required value="{{ card.question if card else '' }}" />
+
+      <label>Answer</label>
+      <textarea name="answer" rows="6" required>{{ card.answer if card else '' }}</textarea>
+
+      <label>Tags (через кому)</label>
+      <input name="tags" value="{{ card.tags if card else '' }}" />
+
+      <div class="row gap">
+        <button class="btn btn-primary" type="submit">Зберегти</button>
+        <a class="btn btn-ghost" href="/dashboard">Назад</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

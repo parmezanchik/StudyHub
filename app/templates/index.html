@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-grid">
+    <div class="card">
+      <h1 class="h1">StudyHub — флешкартки для навчання</h1>
+      <p class="sub">Створи власну базу “питання → відповідь”, додай теги і повторюй швидше. Все зберігається в твоєму акаунті.</p>
+
+      <div class="row gap" style="margin-top:16px;">
+        {% if user %}
+          <a class="btn btn-primary" href="/dashboard">Перейти в Dashboard</a>
+        {% else %}
+          <a class="btn btn-primary" href="/register">Створити акаунт</a>
+          <a class="btn btn-ghost" href="/login">Увійти</a>
+        {% endif %}
+      </div>
+
+      <div class="sep"></div>
+      <div class="row gap">
+        <span class="pill">JWT cookie auth</span>
+        <span class="pill">SQLite</span>
+        <span class="pill">FastAPI + Jinja</span>
+      </div>
+    </div>
+
+    <div class="kpi">
+      <div class="mini">Швидкий старт</div>
+      <div class="big">Додай першу картку за 20 секунд</div>
+      <div class="mini">Теги → пошук по голові → повторення перед тестом.</div>
+      <div class="sep"></div>
+      <div class="mini">Порада</div>
+      <div>Зроби теги типу: <span class="pill">anatomy</span> <span class="pill">pharma</span> <span class="pill">surgery</span></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

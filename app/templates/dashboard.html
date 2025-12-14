@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="row between">
+    <div>
+      <h2>Dashboard</h2>
+      <p class="muted">Привіт, {{ user.username }}.</p>
+    </div>
+    <a class="btn btn-primary" href="/cards/new">+ Нова картка</a>
+  </div>
+
+  {% if cards|length == 0 %}
+    <div class="empty">
+      <p>Поки немає карток. Створи першу 🙂</p>
+    </div>
+  {% else %}
+    <div class="grid">
+      {% for c in cards %}
+        <div class="card">
+          <div class="pill">{{ c.tags if c.tags else "без тегів" }}</div>
+          <h3 class="q">{{ c.question }}</h3>
+          <p class="a">{{ c.answer }}</p>
+
+          <div class="row gap">
+            <a class="btn btn-ghost" href="/cards/{{ c.id }}/edit">Edit</a>
+            <form method="post" action="/cards/{{ c.id }}/delete" class="inline">
+              <button class="btn btn-danger" type="submit">Delete</button>
+            </form>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}
